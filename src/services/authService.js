@@ -1,16 +1,4 @@
 import User from "../models/User.js";
-import jwt from "jsonwebtoken";
-import { JWT_SECRET, JWT_EXPIRES_IN } from "../config/env.js";
-
-// Generate JWT token
-export const generateToken = (payload) => {
-    return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
-}
-
-// Verify JWT token
-export const verifyToken = (token) => {
-    return jwt.verify(token, JWT_SECRET);
-}
 
 // Login user
 export const loginUser = async (email, password) => {
@@ -49,4 +37,4 @@ export const registerUser = async (name, email, password) => {
         name: user.name,
         email: user.email,
     };
-}
+};

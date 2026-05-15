@@ -1,4 +1,6 @@
-import { loginUser, registerUser, generateToken } from "../services/authServices.js";
+import { loginUser, registerUser } from "../services/authService.js";
+
+import { generateToken } from "../services/tokenService.js";
 
 // Login controller
 export const login = async (req, res) => {
@@ -9,9 +11,16 @@ export const login = async (req, res) => {
 
         const token = generateToken({ id: user._id, email: user.email });
 
-        res.status(200).json({ user, token });
+        res.status(200).json({
+            success: true,
+            message: "Login successful",
+            data: {
+                token,
+                user,
+            },
+        });
     } catch (error) {
-        res.status(400).json({ message: error.message });
+        res.status(400).json({ success: false, message: error.message });
     }
 };
 
@@ -24,8 +33,15 @@ export const register = async (req, res) => {
 
         const token = generateToken({ id: user._id, email: user.email });
 
-        res.status(201).json({ user, token });
+        res.status(201).json({
+            success: true,
+            message: "Registration successful",
+            data: {
+                token,
+                user,
+            },
+        });
     } catch (error) {
-        res.status(400).json({ message: error.message });
+        res.status(400).json({ success: false, message: error.message });
     }
 };
