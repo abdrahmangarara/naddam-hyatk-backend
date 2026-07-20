@@ -38,3 +38,4 @@ export const registerUser = async (name, email, password) => {
         email: user.email,
     };
 };
+

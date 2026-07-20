@@ -1,9 +1,10 @@
 import express from "express";
-import { login, register } from "../controllers/authController.js";
+import { login, register, verify } from "../controllers/authController.js";
 import {
     validateLogin,
     validateRegister,
 } from "../middlewares/authValidation.js";
+import { authMiddleware } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
@@ -12,5 +13,7 @@ router.post("/login", validateLogin, login);
 
 // Register route
 router.post("/register", validateRegister, register);
+
+router.get("/verify", authMiddleware, verify);
 
 export default router;

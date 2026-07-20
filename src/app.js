@@ -15,7 +15,7 @@ app.use(express.json());
 
 // Routes
 app.use("/api/auth", authRoutes);
-app.use("/api", taskRoutes);
+app.use("/api/tasks", taskRoutes);
 
 // Handle 404 errors
 app.use((req, res) => {

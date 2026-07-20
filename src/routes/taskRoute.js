@@ -1,6 +1,9 @@
 import express from "express";
 import {
     getTasksController,
+    getTaskStatsController,
+    getRecentTasksController,
+    getUpcomingTasksController,
     getTaskController,
     createTaskController,
     updateTaskController,
@@ -15,23 +18,27 @@ import {
 const router = express.Router();
 
 // Get tasks route
-router.get("/tasks", authMiddleware, getTasksController);
+router.get("", authMiddleware, getTasksController);
+
+// Get task stats route
+router.get("/stats", authMiddleware, getTaskStatsController);
+
+// Get recent tasks route
+router.get("/recent", authMiddleware, getRecentTasksController);
+
+// Get upcoming tasks route
+router.get("/upcoming", authMiddleware, getUpcomingTasksController);
 
 // Get task route
-router.get("/tasks/:id", authMiddleware, getTaskController);
+router.get("/:id", authMiddleware, getTaskController);
 
 // Create task route
-router.post("/tasks", authMiddleware, validateTaskCreate, createTaskController);
+router.post("", authMiddleware, validateTaskCreate, createTaskController);
 
 // Update task route
-router.put(
-    "/tasks/:id",
-    authMiddleware,
-    validateTaskUpdate,
-    updateTaskController,
-);
+router.put("/:id", authMiddleware, validateTaskUpdate, updateTaskController);
 
 // Delete task route
-router.delete("/tasks/:id", authMiddleware, deleteTaskController);
+router.delete("/:id", authMiddleware, deleteTaskController);
 
 export default router;
